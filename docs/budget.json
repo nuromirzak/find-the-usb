@@ -1,0 +1,270 @@
+{
+  "ccusageVersion": "20.1.3",
+  "speed": "standard",
+  "start": "2026-12-13T02:26:41+05:00",
+  "end": "2026-12-13T06:00:16.378+05:00",
+  "sessions": [
+    {
+      "branch": "root",
+      "requests": 1310,
+      "maxRequestInput": 244895,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 197098624,
+      "costUSD": 113.7338496,
+      "inputTokens": 1757000,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 197098624,
+          "inputTokens": 1757000,
+          "isFallback": false,
+          "outputTokens": 520960,
+          "reasoningOutputTokens": 83421,
+          "totalTokens": 199376584
+        }
+      },
+      "outputTokens": 520960,
+      "reasoningOutputTokens": 83421,
+      "totalTokens": 199376584
+    },
+    {
+      "branch": "ref",
+      "requests": 684,
+      "maxRequestInput": 244724,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 92352384,
+      "costUSD": 57.542945599999996,
+      "inputTokens": 1007179,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 92352384,
+          "inputTokens": 1007179,
+          "isFallback": false,
+          "outputTokens": 313614,
+          "reasoningOutputTokens": 83096,
+          "totalTokens": 93673177
+        }
+      },
+      "outputTokens": 313614,
+      "reasoningOutputTokens": 83096,
+      "totalTokens": 93673177
+    },
+    {
+      "branch": "cowork",
+      "requests": 547,
+      "maxRequestInput": 246202,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 75636864,
+      "costUSD": 50.970617600000004,
+      "inputTokens": 1157459,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 75636864,
+          "inputTokens": 1157459,
+          "isFallback": false,
+          "outputTokens": 286405,
+          "reasoningOutputTokens": 89477,
+          "totalTokens": 77080728
+        }
+      },
+      "outputTokens": 286405,
+      "reasoningOutputTokens": 89477,
+      "totalTokens": 77080728
+    },
+    {
+      "branch": "foley",
+      "requests": 532,
+      "maxRequestInput": 245394,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 72713600,
+      "costUSD": 44.891816,
+      "inputTokens": 933892,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 72713600,
+          "inputTokens": 933892,
+          "isFallback": false,
+          "outputTokens": 208381,
+          "reasoningOutputTokens": 74375,
+          "totalTokens": 73855873
+        }
+      },
+      "outputTokens": 208381,
+      "reasoningOutputTokens": 74375,
+      "totalTokens": 73855873
+    },
+    {
+      "branch": "landmarks",
+      "requests": 119,
+      "maxRequestInput": 245017,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 15266176,
+      "costUSD": 11.4658384,
+      "inputTokens": 358216,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 15266176,
+          "inputTokens": 358216,
+          "isFallback": false,
+          "outputTokens": 62341,
+          "reasoningOutputTokens": 9319,
+          "totalTokens": 15686733
+        }
+      },
+      "outputTokens": 62341,
+      "reasoningOutputTokens": 9319,
+      "totalTokens": 15686733
+    },
+    {
+      "branch": "props",
+      "requests": 66,
+      "maxRequestInput": 145420,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 7397376,
+      "costUSD": 4.4998624,
+      "inputTokens": 52879,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 7397376,
+          "inputTokens": 52879,
+          "isFallback": false,
+          "outputTokens": 27947,
+          "reasoningOutputTokens": 5041,
+          "totalTokens": 7478202
+        }
+      },
+      "outputTokens": 27947,
+      "reasoningOutputTokens": 5041,
+      "totalTokens": 7478202
+    },
+    {
+      "branch": "room",
+      "requests": 59,
+      "maxRequestInput": 159162,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 7040768,
+      "costUSD": 4.447003199999999,
+      "inputTokens": 64677,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 7040768,
+          "inputTokens": 64677,
+          "isFallback": false,
+          "outputTokens": 27832,
+          "reasoningOutputTokens": 4317,
+          "totalTokens": 7133277
+        }
+      },
+      "outputTokens": 27832,
+      "reasoningOutputTokens": 4317,
+      "totalTokens": 7133277
+    },
+    {
+      "branch": "audio",
+      "requests": 38,
+      "maxRequestInput": 125105,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 3868416,
+      "costUSD": 2.5548704,
+      "inputTokens": 36228,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3868416,
+          "inputTokens": 36228,
+          "isFallback": false,
+          "outputTokens": 17942,
+          "reasoningOutputTokens": 4020,
+          "totalTokens": 3922586
+        }
+      },
+      "outputTokens": 17942,
+      "reasoningOutputTokens": 4020,
+      "totalTokens": 3922586
+    },
+    {
+      "branch": "spec_check",
+      "requests": 23,
+      "maxRequestInput": 172840,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 3462144,
+      "costUSD": 2.0105535999999997,
+      "inputTokens": 56222,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 3462144,
+          "inputTokens": 56222,
+          "isFallback": false,
+          "outputTokens": 4398,
+          "reasoningOutputTokens": 1017,
+          "totalTokens": 3522764
+        }
+      },
+      "outputTokens": 4398,
+      "reasoningOutputTokens": 1017,
+      "totalTokens": 3522764
+    },
+    {
+      "branch": "game_design",
+      "requests": 8,
+      "maxRequestInput": 221283,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 1542656,
+      "costUSD": 2.2528784,
+      "inputTokens": 179207,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 1542656,
+          "inputTokens": 179207,
+          "isFallback": false,
+          "outputTokens": 5054,
+          "reasoningOutputTokens": 1817,
+          "totalTokens": 1726917
+        }
+      },
+      "outputTokens": 5054,
+      "reasoningOutputTokens": 1817,
+      "totalTokens": 1726917
+    },
+    {
+      "branch": "gameplay_angle",
+      "requests": 1,
+      "maxRequestInput": 34261,
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 33280,
+      "costUSD": 0.027319999999999997,
+      "inputTokens": 981,
+      "models": {
+        "gpt-6.3-astra": {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 33280,
+          "inputTokens": 981,
+          "isFallback": false,
+          "outputTokens": 154,
+          "reasoningOutputTokens": 0,
+          "totalTokens": 34415
+        }
+      },
+      "outputTokens": 154,
+      "reasoningOutputTokens": 0,
+      "totalTokens": 34415
+    }
+  ],
+  "totals": {
+    "cacheCreationTokens": 0,
+    "cacheReadTokens": 476412288,
+    "costUSD": 294.3975552,
+    "inputTokens": 5603940,
+    "outputTokens": 1475028,
+    "reasoningOutputTokens": 355900,
+    "totalTokens": 483491256
+  }
+}

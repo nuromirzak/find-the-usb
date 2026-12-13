@@ -7,7 +7,7 @@ The public source tree starts from a clean export of v2.0.0. The 52 game WebP fi
 | Local check | Result |
 | --- | --- |
 | Node 24, strict TypeScript, Vite | Single offline HTML, 5,591,949 bytes, SHA-256 `f7874b783e842d35a6533ec1012365c4bc4dde1f72723467b80ba27a764bafe8` |
-| Unit tests | 91 passed, zero skipped |
+| Unit tests | 95 passed, zero skipped (91 game checks and 4 cost checks) |
 | End-to-end | Six difficulties from disk and six under a subpath per browser, 24 completed cases across Chrome and Firefox, including save and restore |
 | Routes and object access | 162 out-and-back walks, 27,046 m total. 162 object, lock, pickup and return interactions in each browser |
 | Audio | Both browsers checked 39 cues, five surfaces, spatial changes, the record, pause and restart. The optional dry export generated a song, four background loops and 47 effects |
@@ -94,4 +94,17 @@ The real-clock renderer check walked approximately twelve metres from reception 
 
 ## Interpretation
 
-These are automated checks on one physical Mac. Stopwatch values in automated runs reflect scripted movement. No human difficulty, accessibility or comfort study has been performed. Safari, physical mobile devices, software rendering, low-memory devices and a public host remain unverified. Browser policies can disable storage or pointer lock. The game is built for a desktop keyboard and mouse.
+These are automated checks on one physical Mac. Stopwatch values in automated runs reflect scripted movement. No human difficulty, accessibility or comfort study has been performed. Safari, physical mobile devices, software rendering, and low-memory devices remain unverified. Browser policies can disable storage or pointer lock. The game is built for a desktop keyboard and mouse.
+
+## Public build
+
+On 13 December 2026 the HTML served by [GitHub Pages](https://nuromirzak.github.io/find-the-usb/) matched the local production build byte for byte. The hosted smoke scenario passed in both Chrome and Firefox. It covers menu navigation, controls, saved settings, clock, pause, blur, restart and the WebGL error screen. The 24 full playthroughs described above were local.
+
+The companion test opens the soundboard at three widths, decodes every clip, combines the record with rain, stops playback, changes panoramas and starts the trailer. Run it locally with `npm run test:media` or pass the URL of a deployment.
+
+```sh
+node tests/smoke.mjs https://nuromirzak.github.io/find-the-usb/ firefox
+node tests/media.mjs https://nuromirzak.github.io/find-the-usb/ chrome
+```
+
+The four additional cost tests cover the published CC Usage report, missing prices, long contexts, repeated rows and invalid totals. They are independent of the game's test count.

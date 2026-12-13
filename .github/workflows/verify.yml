@@ -2,6 +2,7 @@ name: Verify Find the USB
 
 on:
   push:
+    branches-ignore: [main]
   pull_request:
 
 permissions:

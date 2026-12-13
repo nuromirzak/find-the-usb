@@ -20,7 +20,9 @@ npm run build
 npm run preview
 ```
 
-The single-file build embeds scripts, styles, fonts, material maps, artwork and the licence texts. No runtime API key, service or account is required. A relative base allows hosting under a subdirectory. The [Pages workflow](.github/workflows/pages.yml) requires a manual launch from main and a Pages-enabled repository. Only the game in `dist/` is deployed. The review workflow runs checks without publishing.
+The single-file build embeds scripts, styles, fonts, material maps, artwork and the licence texts. No runtime API key, service or account is required. A relative base allows hosting under a subdirectory. The [Pages workflow](.github/workflows/pages.yml) checks every push to main, builds the game, runs `npm run site` and deploys the result to GitHub Pages. You can also start it manually. Set Pages to GitHub Actions in your repository before deploying. The review workflow runs checks for pull requests and other branches without publishing.
+
+Run `npm run tour` to update the linked 360° viewer, or `npm run tour:offline` after building to embed all 192 faces in one offline file. Run `npm run audio:web` to render the 52 browser samples. The [cost audit](docs/cost.md) works offline with `npm run cost`.
 
 ## Test and maintain
 

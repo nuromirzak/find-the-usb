@@ -146,7 +146,12 @@ function preview() {
   return result
 }
 
-if (process.argv.includes('--stems')) {
+if (process.argv.includes('--web')) {
+  const clip = (name, buffer) => write(join('docs/media/audio', name + '.ogg'), buffer)
+  clip('after-five', song())
+  for (const name of beds) clip(name, roomTone(memory, name))
+  for (const name of effects) clip('effects/' + name, foley(memory, name, 0))
+} else if (process.argv.includes('--stems')) {
   const wav = (folder, name, buffer) => write(join('exports/audio', folder, name + '.wav'), buffer)
   wav('music', 'after-five', song())
   for (const name of beds) wav('ambience', name, roomTone(memory, name))

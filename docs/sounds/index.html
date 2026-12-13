@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#132625" />
+    <title>After Five · Звуки Find the USB</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="player.css" />
+    <script defer src="player.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="https://nuromirzak.github.io/find-the-usb/">← Find the USB</a>
+        <a href="../story.html#sound">Как записан звук</a>
+        <a href="https://github.com/nuromirzak/find-the-usb/releases/latest/download/Find-the-USB-audio.zip"
+          >Скачать 52 WAV ↓</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="deck" aria-labelledby="track">
+        <div class="sleeve">
+          <div class="info"><span>VINYL CLUB</span><span>ALMATY &nbsp; / &nbsp; 02</span></div>
+          <h1 id="track">After Five</h1>
+          <p>Электропианино, бас и щётки. Поставьте пластинку и добавьте к ней шум дождя за окнами офиса.</p>
+          <button type="button" id="play" aria-pressed="false">Включить пластинку</button>
+          <div class="info"><span>16 ТАКТОВ &nbsp; / &nbsp; 82 BPM</span><span>00:47</span></div>
+        </div>
+        <div class="record" aria-hidden="true">
+          <div><b>After Five</b><i></i><span>FIND THE USB</span></div>
+        </div>
+      </section>
+      <section aria-labelledby="bed">
+        <h2 id="bed">За окнами и в зале</h2>
+        <p>Каждый фон играет по кругу. Нажмите ещё раз, чтобы выключить.</p>
+        <div class="pads" id="loops"></div>
+      </section>
+      <section aria-labelledby="fx">
+        <h2 id="fx">Предметы и шаги</h2>
+        <p>Походите с ковра на плитку. Напечатайте страницу. Вставьте флешку в ноутбук.</p>
+        <div id="bank"></div>
+      </section>
+      <noscript>Для пульта нужен JavaScript. Скачайте WAV по ссылке вверху страницы.</noscript>
+    </main>
+    <footer>
+      <div class="mixer">
+        <output id="now" aria-live="polite">Тишина</output>
+        <label>Громкость <input type="range" value="65" min="0" max="100" id="volume" /></label>
+        <button id="stop" type="button">Стоп</button>
+      </div>
+    </footer>
+  </body>
+</html>

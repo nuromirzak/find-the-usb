@@ -17,3 +17,6 @@ exports/
 *.pdf
 *.zip
 *.jsonl
+
+# Local CC Usage reports include session identifiers and paths
+ccusage.local.json

@@ -15,12 +15,13 @@ The game is assembled from TypeScript geometry, textures and procedural audio. D
 | Backgrounds | [Air, rain, bustle and escalator motor](src/audio/ambience.ts) | [Rain](docs/media/audio/rain.ogg) |
 | Object sounds and footsteps | [Foley synthesis](src/audio/effects/foley.ts) | [Eleven example cues](docs/media/audio/effects.ogg) |
 | Room placement and mixing | [Emitters and surfaces](src/audio/placement.ts), [audio buses](src/audio/mixer.ts), [listener](src/audio/index.ts) | The game applies distance, panning, room response, doors and floor attenuation |
+| 360° tour | [32 × 6 WebP faces](docs/tour/faces), [viewer sources](scripts/tour) | [Interactive tour](docs/tour/index.html) |
 | Editorial artwork | [Screenshots](docs/media/screenshots), [published maps](docs/maps), [illustrated player guides](docs/guides/images) | WebP images of the game and original layouts |
 | Video | [Walkthrough and trailer](docs/media/video), AV1 video and stereo Opus in WebM | [Local player with optional spoilers](docs/story.html) and [WebVTT captions](docs/media/video/master.ru.vtt) |
 
-Run `npm run audio:export` to generate float WAV files grouped under `exports/audio/music`, `exports/audio/ambience` and `exports/audio/effects`. The isolated renders are dry and use variant zero for each cue. They exclude playback filters, the listener and dynamic variations. The included Ogg previews and the video soundtrack are for listening. Editing the previews does not change gameplay.
+The [soundboard](docs/sounds/index.html) plays all 52 renders and mixes the record with ambient loops. Use `npm run audio:web` to refresh the Ogg files. Run `npm run audio:export` to generate float WAV files grouped under `exports/audio/music`, `exports/audio/ambience` and `exports/audio/effects`. The isolated renders are dry and use variant zero for each cue. They exclude playback filters, the listener and dynamic variations. The included Ogg previews and the video soundtrack are for listening. Editing the previews does not change gameplay.
 
-The location film and Master demonstration were captured during the development of v2. Their interface can differ from the final release. The films use original game renders, sound synthesis and a trailer arrangement of After Five. The article's Cyrillic Caveat file includes [its OFL](docs/media/fonts/OFL.txt).
+The location film and Master demonstration were captured during the development of v2. Their interface can differ from the final release. The films use original game renders, sound synthesis and a trailer arrangement of After Five. The article and soundboard include Cyrillic and Latin Caveat subsets and [their OFL](docs/media/fonts/OFL.txt).
 
 ## Original work
 

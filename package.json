@@ -20,8 +20,14 @@
     "check:assets": "node scripts/check-assets.mjs",
     "audio:export": "node scripts/media/audio.mjs --stems",
     "story": "node scripts/media/story.mjs",
+    "test:media": "node tests/media.mjs",
     "test:story": "node tests/story.mjs",
-    "check": "npm run check:assets && npm test && npm run build"
+    "check": "npm run check:assets && npm test && npm run build",
+    "cost": "node scripts/cost.mjs",
+    "audio:web": "node scripts/media/audio.mjs --web",
+    "tour": "node scripts/tour/pack.mjs docs/tour/faces docs/tour/index.html --linked",
+    "tour:offline": "node scripts/tour/pack.mjs docs/tour/faces dist/Tour-360.html",
+    "site": "node scripts/site.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
