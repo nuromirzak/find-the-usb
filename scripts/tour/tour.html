@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2029">
+<title>SmArt.Point · Панорамы Find the USB</title>
+<link rel="icon" href="data:,">
+<style>/*TOUR_CSS*/</style>
+</head>
+<body>
+<main id="scene" aria-label="Игровая панорама. Для поворота используйте мышь или стрелки.">
+<div id="space"><div id="cube"></div></div>
+</main>
+<div class="shade"></div>
+<header>
+<div class="brand">
+<svg viewBox="0 0 36 36" width="39" height="39" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#ffce40"/><g transform="rotate(37 18 18)"><path d="M14 14V6h8v8M16 9v2m4-2v2" stroke="#102631" stroke-width="1.6"/><rect x="12" y="13" width="12" height="16" rx="2.7" fill="#102631"/><circle cx="18" cy="25" r="1.5" fill="#ffce40"/></g></svg>
+<div>FIND THE USB<small>SMART.POINT &nbsp; / &nbsp; ТУР 360°</small></div>
+</div>
+<div class="tools">
+<button id="map" aria-haspopup="dialog" title="Схема этажей (M)"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15"/></svg>Карта</button>
+<button id="full" aria-label="Полный экран" title="Полный экран (F)"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+</header>
+<div class="bearing" aria-hidden="true"><span id="pointer"><svg viewBox="0 0 38 38"><path d="M19 2 24 19 19 17 14 19Z" fill="#ffcf45"/><path d="M19 36 24 19 19 21 14 19Z" fill="#e8ece8"/></svg></span><small id="angle"></small></div>
+<div id="hint"><svg viewBox="0 0 24 24"><path d="m6 8-4 4 4 4m12-8 4 4-4 4M2 12h20"/></svg> Потяните, чтобы осмотреться</div>
+<footer>
+<section class="info" aria-live="polite"><div class="kicker"><b id="floor"></b><span id="area"></span></div>
+<h1 id="title" lang="en"></h1>
+<p><span class="game">В игре</span> <span id="note"></span></p>
+</section>
+<div class="panel">
+<div class="tools look">
+<button id="out" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="center" aria-label="Вернуть исходный вид" title="Вернуть исходный вид (0)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
+<button id="in" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+</div>
+<div class="steps">
+<button id="prev" aria-label="Предыдущее место" title="Предыдущее место (Page Up)"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+<span><b id="index">01</b> / 32</span>
+<button id="next" aria-label="Следующее место" title="Следующее место (Page Down)"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+</div>
+</div>
+</footer>
+<dialog id="plan" aria-labelledby="map-title">
+<div class="topline"><h2 id="map-title">Выберите место</h2><button id="close" aria-label="Закрыть карту"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<nav><button id="first">01 &nbsp; Первый этаж</button><button id="second">02 &nbsp; Второй этаж</button><span id="count"></span></nav>
+<div id="rooms"></div>
+<div class="fineprint">Игровая реконструкция SmArt.Point, Алматы. Виды сняты внутри Find the USB. Планировка приблизительная.</div>
+</dialog>
+<script id="data" type="application/json">/*TOUR_SCENES*/</script>
+<script>/*TOUR_JS*/</script>
+<!--OFL-->
+</body>
+</html>

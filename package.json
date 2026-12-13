@@ -1,0 +1,48 @@
+{
+  "name": "find-the-usb",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "preview": "vite preview",
+    "test:chrome": "node tests/site.mjs",
+    "test:firefox": "node tests/site.mjs firefox",
+    "test:offline": "node tests/offline.mjs",
+    "test:scene": "node tests/props.mjs && node tests/audio.mjs",
+    "format": "prettier --write \"src/**/*.ts\" \"src/**/*.css\" index.html tests/*.mjs vite.config.ts",
+    "prints": "node scripts/prints.mjs",
+    "maps": "node scripts/media/maps.mjs",
+    "audio:previews": "node scripts/media/audio.mjs",
+    "test:audio": "node tests/audio.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "audio:export": "node scripts/media/audio.mjs --stems",
+    "story": "node scripts/media/story.mjs",
+    "test:story": "node tests/story.mjs",
+    "check": "npm run check:assets && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/caveat": "5.3.1",
+    "cannon-es": "0.20.0",
+    "n8ao": "2.1.1",
+    "postprocessing": "6.39.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright": "1.66.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "description": "An offline first-person mystery about a missing USB drive in a two-storey coworking space in Almaty."
+}

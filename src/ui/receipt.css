@@ -1,0 +1,42 @@
+#receipt {
+  width: min(95vw, 132vh, 1460px);
+  height: auto;
+}
+#route-print {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 6px;
+}
+#route-file {
+  margin-left: auto;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: #122d3a;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.62em 1.1em;
+}
+#route-file:hover {
+  background: #ffe277;
+}
+#my-route svg {
+  width: 1.18em;
+  height: 1.18em;
+  color: var(--yellow);
+}
+@media (max-width: 900px) {
+  #my-route svg {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #receipt h2 {
+    font-size: 27px;
+  }
+  #route-file {
+    font-size: 13px;
+    padding: 0.52em 0.7em;
+  }
+}

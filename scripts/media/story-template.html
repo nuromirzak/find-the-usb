@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d35">
+  <title>Как я уместил два этажа офиса в одном HTML · Find the USB</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="media/story.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 66 38" width="54" aria-hidden="true">
+          <g transform="rotate(-14 33 19)">
+            <path fill="#FFCF36" d="M6 7h36q5 0 5 5v14q0 5-5 5H6q-5 0-5-5V12q0-5 5-5"/>
+            <path fill="#fbfbf6" d="M49 11h15v16H49z"/>
+            <path fill="#102d35" d="M55 14h5v3h-5zm0 7h5v3h-5zM7 16h11v6H7z"/>
+          </g>
+        </svg>
+        Find the USB
+      </a>
+      <nav aria-label="По статье">
+        <a href="#sound">Звук</a>
+        <a href="#maps">Карты</a>
+        <a href="#master">Прохождение</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="lead">
+      <div class="wrap">
+        <div class="cover">
+          <div class="byline">Алматы, 13 декабря 2026</div>
+          <!--TITLE-->
+        </div>
+        <div class="screen">
+          <video id="trailer" controls playsinline preload="none" poster="media/screenshots/reception.webp" aria-label="Трейлер локации" src="media/video/location.webm"></video>
+          <button id="watch" type="button" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 1 17 9 3 17Z"/></svg> Смотреть трейлер <span>1:15</span></button>
+        </div>
+      </div>
+    </div>
+    <article>
+      <div class="intro"><!--INTRO--></div>
+      <!--ARTICLE-->
+    </article>
+    <section id="maps" class="extras" aria-labelledby="plans">
+      <h2 id="plans">Пройти по следам курьера</h2>
+      <div class="maps">
+        <a href="maps/floor-01.webp"><img loading="lazy" src="maps/floor-01.webp" alt="План первого этажа"><span>01. Кафе и фургоны</span></a>
+        <a href="maps/floor-02.webp"><img loading="lazy" src="maps/floor-02.webp" alt="План второго этажа"><span>02. Переговорная и типография</span></a>
+      </div>
+      <details id="master">
+        <summary>Пройти дело Master вместе с агентом <span>4:36 · спойлеры</span></summary>
+        <p>Ранняя сборка v2, дело M1M8-A9MP-00YK. В режиме Courier после фотографии добавляется задача с пересадкой. Русские субтитры включаются в плеере.</p>
+        <video id="run" controls playsinline preload="none" poster="media/screenshots/demo-room.webp" aria-label="Полное прохождение Master" src="media/video/master.webm">
+          <track kind="subtitles" label="Русский" srclang="ru" src="data:text/vtt;charset=utf-8;base64,VTT_BASE64" default>
+        </video>
+        <div class="chapters" hidden>
+          <button data-time="3.3">Задание</button><button data-time="38">Чек</button><button data-time="65">Печать</button>
+          <button data-time="102">Фургон</button><button data-time="140">Метка</button><button data-time="162">Перфокарта</button>
+          <button data-time="169">Снимок</button><button data-time="215">Замок</button><button data-time="229.3">Возвращение</button>
+          <button data-time="268">Презентация</button>
+        </div>
+        <a href="media/video/master.ru.vtt">Субтитры WebVTT</a>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Find the USB · 2026</span><a href="story.md">Версия в Markdown</a><a href="#top">Наверх ↑</a></div></footer>
+  <script>
+    const trailer = document.querySelector('#trailer')
+    const watch = document.querySelector('#watch')
+    const run = document.querySelector('#run')
+    const spoilers = document.querySelector('#master')
+    watch.hidden = false
+    trailer.controls = false
+    function play(player) {
+      player.controls = true
+      if (player === trailer) watch.hidden = true
+      player.play().catch(() => { player.controls = true })
+    }
+    watch.onclick = () => play(trailer)
+    trailer.onended = () => { trailer.controls = false; watch.hidden = false }
+    const chapters = document.querySelector('.chapters')
+    chapters.hidden = false
+    for (const button of chapters.children) {
+      button.onclick = () => { run.currentTime = Number(button.dataset.time); play(run) }
+    }
+    spoilers.ontoggle = () => { if (!spoilers.open) run.pause() }
+    const players = document.querySelectorAll('video,audio')
+    for (const current of players) {
+      current.addEventListener('play', () => {
+        for (const other of players) if (other !== current) other.pause()
+      })
+    }
+  </script>
+</body>
+</html>

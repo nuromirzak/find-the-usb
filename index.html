@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101a23" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(35,16,16)'%3E%3Crect width='12' height='12' x='10' y='1' fill='%23aaa'/%3E%3Cpath stroke='black' stroke-width='3' d='M14 4v3m4-3v3'/%3E%3Crect x='7' y='10' width='18' height='20' rx='3' fill='%23ffce32'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Find the USB Before the Demo</title>
+  </head>
+  <body>
+    <canvas id="game" aria-label="3D coworking space"></canvas>
+    <div id="shade"></div>
+    <div id="loading" role="status">
+      <div class="usb-icon"></div>
+      <strong>Find the USB</strong><span id="load-info">Opening the campus…</span>
+    </div>
+    <section id="error" hidden>
+      <h2>We couldn’t open the game</h2>
+      <p id="reason">Enable WebGL 2 and hardware acceleration, then reload in a desktop browser.</p>
+      <button class="primary" id="reload">Try again</button>
+    </section>
+    <main id="menu" hidden>
+      <header>
+        <div class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.8" />
+          </svg>
+          SmArt.Point<span></span> Almaty
+        </div>
+        <div class="tools">
+          <button id="sound" aria-label="Mute" title="Mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z" />
+              <path id="waves" d="M16 8q3 4 0 8m3-11q6 7 0 14" />
+              <path id="silent" d="m16 9 6 6m-6 0 6-6" />
+            </svg>
+          </button>
+          <button id="fullscreen" aria-label="Enter full screen" title="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg>
+          </button>
+        </div>
+      </header>
+      <div id="panel">
+        <section id="intro">
+          <h1>
+            Find the USB
+            <span
+              >before the demo<svg viewBox="0 0 360 24" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M5 16Q131 -1 353 13Q361 16 348 16Q177 8 7 22Q-1 22 5 16Z"
+                  fill="currentColor"
+                  stroke="none"
+                /></svg
+            ></span>
+          </h1>
+          <p id="progress" hidden>
+            <strong id="progress-summary"></strong><br /><span id="progress-task"></span>
+          </p>
+          <p id="pitch">
+            The pitch deck went out with a delivery.<br />Follow the paper trail and bring the USB back.
+          </p>
+        </section>
+        <section id="pause" hidden>
+          <h2>Paused</h2>
+          <p id="current"></p>
+          <div id="autosave" role="status"></div>
+        </section>
+        <section id="win" hidden>
+          <h2>Demo ready!</h2>
+          <p id="record"></p>
+          <div id="result"></div>
+          <div id="odometer"></div>
+        </section>
+        <div id="buttons">
+          <button id="play" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"
+                stroke="none"
+                fill="currentColor"
+              /></svg
+            ><span id="playtext">Play</span>
+          </button>
+          <button id="my-route" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="5" cy="6" r="2.8" />
+              <circle cx="19" cy="18" r="2.8" />
+              <path d="M8 6h10a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h10" /></svg
+            >My route
+          </button>
+          <button id="settings">Settings</button>
+          <button id="restart" hidden>Restart</button>
+        </div>
+        <div id="case-options">
+          <button id="mode-chip" aria-label="Change difficulty">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20v-4m5 4v-9m5 9V7m5 13V3" stroke-width="3" />
+            </svg>
+            <span id="next-mode" hidden>Next game</span><span id="mode-name">Courier</span
+            ><span class="chev">›</span>
+          </button>
+          <button id="cases">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 4h20v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6ZM15 4v3m0 3v4m0 3v3" /></svg
+            >Daily &amp; case codes
+          </button>
+        </div>
+      </div>
+      <footer id="legend" aria-label="Controls"></footer>
+      <button id="credits">Credits</button>
+      <p id="desktop">Use a keyboard and mouse to play.</p>
+    </main>
+    <dialog id="receipt" class="sheet" aria-labelledby="receipt-title">
+      <div class="bar">
+        <h2 id="receipt-title">My route</h2>
+        <a href="#" download id="route-file">Save PNG</a>
+        <button class="close" id="close-receipt" aria-label="Close route card">✕</button>
+      </div>
+      <canvas
+        id="route-print"
+        aria-label="Two floor plans with walking route, completion time, search statistics and replay code"
+      ></canvas>
+    </dialog>
+    <dialog id="case-desk" class="sheet" aria-labelledby="cases-title">
+      <div class="bar">
+        <h2 id="cases-title">Case desk</h2>
+        <button class="close" id="close-cases" aria-label="Close case desk">✕</button>
+      </div>
+      <div class="scroll-area">
+        <section id="active-ticket">
+          <div>
+            <b id="ticket-label">Current case</b> <input readonly id="own-code" aria-label="Your case code" />
+          </div>
+          <button id="copy-code">Copy code</button>
+        </section>
+        <section id="daily-ticket">
+          <div class="daily-text">
+            <strong>Almaty daily</strong>
+            <small id="daily-date"></small>
+          </div>
+          <button id="daily-start" class="primary">Play daily</button>
+        </section>
+        <p class="desc">The same Master challenge for everyone. A new case arrives at midnight in Almaty.</p>
+        <form id="ticket-form">
+          <label for="ticket-code">Play a case by code</label>
+          <div class="ticket-line">
+            <input
+              id="ticket-code"
+              placeholder="XXXX-XXXX-XXXX"
+              maxlength="24"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="characters"
+            />
+            <button id="ticket-play" type="submit">Play code</button>
+          </div>
+          <p class="desc">
+            Each code recreates one case, including its difficulty, clues and hiding places. Daily and code
+            runs have their own times and leave personal bests unchanged.
+          </p>
+        </form>
+        <div id="ticket-message" role="status"></div>
+      </div>
+    </dialog>
+    <dialog id="acknowledgements" aria-labelledby="thanks">
+      <form method="dialog"><button autofocus aria-label="Close credits">×</button></form>
+      <h2 id="thanks">Credits</h2>
+      <p>
+        A fictional, unofficial recreation of SmArt.Point in Almaty, Kazakhstan. Built from public photos
+        spanning several years. The floor plan and the delivery story are original interpretations.
+      </p>
+      <p>
+        Built with Three.js, cannon-es, N8AO and Web Audio. Original models, procedural sound and CC0
+        materials from Poly Haven. The mountain wallpaper was generated with OpenAI ImageGen.
+      </p>
+      <p>Type set in Barlow Condensed, Caveat and DM Sans.</p>
+      <details>
+        <summary>Licenses and credits</summary>
+        <pre id="legal"></pre>
+      </details>
+    </dialog>
+    <dialog id="options" class="sheet" aria-labelledby="settings-name">
+      <div class="bar">
+        <h2 id="settings-name">Settings</h2>
+        <button class="close" id="back" aria-label="Done">✕</button>
+      </div>
+      <nav id="settings-tabs" aria-label="Settings categories"></nav>
+      <div id="settings-content" class="scroll-area"></div>
+      <div class="shelf">
+        <button class="subtle" id="reset-section">Restore defaults</button>
+        <span id="saved" role="status"></span>
+        <button class="primary" id="apply">Done</button>
+      </div>
+    </dialog>
+    <dialog id="journal" class="sheet" aria-labelledby="book-title">
+      <div class="bar">
+        <h2 id="book-title">Notebook</h2>
+        <div id="book-tabs">
+          <button id="to-notes">Notes</button><button id="to-map">Map</button>
+          <button id="to-transfer" hidden>Transfer</button>
+          <button id="to-shuttle" hidden>Shuttle</button>
+          <button id="to-lock" hidden>Seal</button>
+        </div>
+        <button id="leave-book" class="close" aria-label="Return to game">✕</button>
+      </div>
+      <div id="pages"></div>
+    </dialog>
+    <section id="finder" hidden aria-label="Pocket camera">
+      <div id="camera-frame">
+        <div id="marks"></div>
+        <div id="focus-mark"></div>
+        <img id="compare" hidden alt="Courier’s reference print" />
+        <span id="film-count"></span>
+        <span id="camera-message" role="status"></span>
+        <div id="camera-controls"></div>
+        <div id="shutter" hidden></div>
+      </div>
+    </section>
+    <dialog id="album" class="sheet" aria-labelledby="album-title">
+      <div class="bar">
+        <h2 id="album-title">Photo album</h2>
+        <button id="leave-album" class="close" aria-label="Return to camera">✕</button>
+      </div>
+      <p id="album-empty">No photos yet. Take a photo with the shutter key to see it here.</p>
+      <div id="album-panel">
+        <div id="filmstrip">
+          <button id="prev-frame" aria-label="Previous photo">‹</button>
+          <img id="album-frame" alt="Campus" />
+          <button id="next-frame" aria-label="Next photo">›</button>
+        </div>
+        <div id="album-row">
+          <span id="album-position"></span>
+          <a id="download" download>Save JPEG</a>
+        </div>
+      </div>
+      <small>Last eight photos in this tab. Save your favourites before you reload or close it.</small>
+    </dialog>
+    <section id="hud" hidden>
+      <div id="objective"></div>
+      <div id="readout"></div>
+      <div id="orientation">
+        <div id="location" hidden></div>
+        <div id="compass" hidden aria-label="Heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g id="needle">
+              <path fill="#ffda57" d="M12 0 17 12 12 10 7 12Z" />
+              <path fill="#f8fafb" d="M12 24 17 12 12 14 7 12Z" />
+            </g>
+          </svg>
+          <span id="direction"></span>
+        </div>
+      </div>
+      <div id="journal-keys"></div>
+      <div id="carry" hidden></div>
+      <div id="time"></div>
+      <div id="dot"></div>
+      <div id="scan-ring" hidden></div>
+      <div id="lamp-status" hidden></div>
+      <div id="prompt" hidden><kbd id="action-key">E</kbd> <span id="action"></span></div>
+      <div id="notice" hidden></div>
+      <div id="bearing" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16 12 6l10 10" stroke-width="3" /></svg>
+      </div>
+    </section>
+    <section id="pool-ui" tabindex="-1" aria-label="Pool practice" hidden>
+      <div class="pool-bar">
+        <strong id="pool-score">0 / 9</strong>
+        <span id="pool-stats"></span>
+        <button id="pool-reset">New rack</button>
+        <button id="pool-close">Leave <kbd>Esc</kbd></button>
+      </div>
+      <div class="pool-bar">
+        <span>Mouse or ← → to aim</span>
+        <span id="pool-power"><i id="pool-level"></i></span>
+        <b id="pool-feedback"></b>
+        <span>Click or Space</span>
+      </div>
+    </section>
+    <div id="fade"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

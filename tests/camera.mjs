@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict'
+import { runScenario } from './session.mjs'
+
+await runScenario(async ({ page, act, tap, click, text, shot, begin, phase }) => {
+  await click('#settings')
+  await page
+    .locator('#settings-tabs')
+    .getByText('Keys', { exact: true })
+    .evaluate((el) => el.click())
+  await click('[data-key=camera]')
+  await page.keyboard.press('KeyV')
+  await click('#apply')
+  await begin(211)
+  await tap('KeyV')
+  assert.ok(await page.isVisible('#finder'))
+  await tap('KeyN')
+  assert.ok(await page.isVisible('#album-empty'))
+  await page.locator('#album').dispatchEvent('keydown', { code: 'KeyN', repeat: true })
+  assert.ok(await page.isVisible('#album-empty'))
+  await click('#leave-album')
+  for (let i = 1; i <= 10; i++) {
+    await act(['look', 41, 0], ['key', 'KeyE', 580])
+    assert.equal(await text('film-count'), Math.min(8, i) + ' / 8')
+  }
+  await tap('KeyN')
+  assert.equal(await phase(), 'reading')
+  assert.match(await text('album-position'), /8 \/ 8/)
+  await click('#prev-frame')
+  assert.match(await text('album-position'), /7 \/ 8/)
+  const picture = page.locator('#album-frame')
+  const size = await picture.evaluate(async (img) => {
+    await img.decode()
+    return img.naturalWidth / img.naturalHeight
+  })
+  assert.ok(Math.abs(1.5 - size) < 0.01)
+  await shot('album-page')
+  const ready = page.waitForEvent('download')
+  await click('#download')
+  const download = await ready
+  assert.match(download.suggestedFilename(), /009.jpg$/)
+  assert.ok(!(await download.failure()))
+  await click('#leave-album')
+  await tap('Escape')
+  assert.equal(await phase(), 'paused')
+  await click('#settings')
+  await page
+    .locator('#settings-tabs')
+    .getByText('Keys', { exact: true })
+    .evaluate((el) => el.click())
+  await click('[data-key=camera]')
+  await page.keyboard.press('KeyX')
+  await click('#apply')
+  await click('#play')
+  assert.ok(await page.isVisible('#finder'))
+  assert.match(await text('camera-controls'), /X Close/)
+  await tap('KeyX')
+  assert.ok(await page.isVisible('#hud'))
+  await tap('KeyN')
+  assert.ok(await page.isVisible('#journal'))
+  console.log('Camera rebinding, crop, 8-frame album, JPEG download, pause and return verified')
+})

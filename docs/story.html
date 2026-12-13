@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d35">
+  <title>Как я уместил два этажа офиса в одном HTML · Find the USB</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="media/story.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 66 38" width="54" aria-hidden="true">
+          <g transform="rotate(-14 33 19)">
+            <path fill="#FFCF36" d="M6 7h36q5 0 5 5v14q0 5-5 5H6q-5 0-5-5V12q0-5 5-5"/>
+            <path fill="#fbfbf6" d="M49 11h15v16H49z"/>
+            <path fill="#102d35" d="M55 14h5v3h-5zm0 7h5v3h-5zM7 16h11v6H7z"/>
+          </g>
+        </svg>
+        Find the USB
+      </a>
+      <nav aria-label="По статье">
+        <a href="#sound">Звук</a>
+        <a href="#maps">Карты</a>
+        <a href="#master">Прохождение</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="lead">
+      <div class="wrap">
+        <div class="cover">
+          <div class="byline">Алматы, 13 декабря 2026</div>
+          <h1 id="как-я-уместил-два-этажа-офиса-в-одном-html">Как я уместил два этажа офиса в&nbsp;одном HTML</h1>
+        </div>
+        <div class="screen">
+          <video id="trailer" controls playsinline preload="none" poster="media/screenshots/reception.webp" aria-label="Трейлер локации" src="media/video/location.webm"></video>
+          <button id="watch" type="button" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 1 17 9 3 17Z"/></svg> Смотреть трейлер <span>1:15</span></button>
+        </div>
+      </div>
+    </div>
+    <article>
+      <div class="intro"><p>В 02:52 у меня была игра, в которой можно было найти флешку в переговорной. Через четыре минуты я написал агенту, что всё слишком просто. К шести утра за той же флешкой пришлось выходить на улицу и сверять расписания двух автобусов.</p></div>
+      <h2 id="0226-зачем-мне-чужая-кружка"><time>02:26</time> Зачем мне чужая кружка</h2>
+<p>Я хотел сделать игру о знакомом месте. Представьте, что скоро выступать, коллеги уже убрали переговорную, а единственная копия презентации осталась на флешке. Вы точно помните, что положили её рядом с ноутбуком.</p>
+<p>В первом задании была одна комната и шесть мест для поиска. Когда Codex предложил выбрать, за счёт чего будет интересно искать, я выбрал атмосферный симулятор. Мне хотелось, чтобы игрок мог отвлечься, покрутить кресло, приготовить кофе и на минуту забыть о презентации.</p>
+<figure><img loading="lazy" src="media/screenshots/first-window.webp" alt="Первая версия. За стеклом видны разноцветные кабинки."><figcaption>Первая версия. За стеклом видны разноцветные кабинки.</figcaption></figure>
+<p>На этом кадре хорошо видно, почему я передумал. Самое интересное место в первой игре находилось за стеклом. Туда нельзя было попасть.</p>
+<h2 id="0256-открыть-дверь"><time>02:56</time> Открыть дверь</h2>
+<p>Я попросил сохранить первую версию, дать мне выйти из переговорной и сделать поиск очень трудным. Местом действия стал SmArt.Point в Алматы. Я дал ссылки на площадку и 2ГИС, разрешил пользоваться браузером и терминалом и поставил срок до шести утра.</p>
+<p>Я отдельно задал, как тратить это время. После каждой рабочей сборки нужно пройти маршрут, посмотреть кадры, найти сбой и исправить его. Если запас времени остался, добавить следующую деталь и повторить проверку.</p>
+<p>С точной копией пришлось сделать оговорку. Панораму 2ГИС закрыла CAPTCHA. Нашлись <a href="https://smartpoint.me/ru">фотографии площадки</a>, <a href="https://v-time.kz/project/dizain_kovorkinga_smart_point_renovation.html">проект реконструкции</a> и <a href="https://dsanzh.github.io/img/SmArtPointTerminal.png">старая схема первого этажа</a>. По ним можно понять, как расположены вход, кафе и выставочная зона. Ширину проходов, часть второго этажа и два дополнительных фургона мы придумали для игры.</p>
+<figure><img loading="lazy" src="media/screenshots/commons.webp" alt="Вторая версия. Теперь в открытый зал можно перейти по лестнице и пройти между домиками."><figcaption>Вторая версия. Теперь в открытый зал можно перейти по лестнице и пройти между домиками.</figcaption></figure>
+<h2 id="0340-как-спрятать-флешку-честно"><time>03:40</time> Как спрятать флешку честно</h2>
+<p>В промежуточной сборке было 92 тайника. К 04:19 их стало 162. Если просто спрятать предмет в одном из них, самая надёжная стратегия всё равно скучная. Идёшь вдоль стены и открываешь подряд каждый ящик.</p>
+<p>Поэтому у флешки появился маршрут. Её случайно отправили с материалами мероприятия. Отправитель помнит заказ из кофейни. На чеке есть буква партии, в журнале типографии есть версия печати, у фургона есть ведомость с пунктом назначения.</p>
+<p>В кафе можно найти сразу несколько оплаченных заказов с одинаковыми напитками. У каждого есть правдоподобное продолжение в типографии. Приходится возвращаться к формулировке поручения. Нужен был первый заказ после репетиции или последний перед выездом? Одно слово решает, куда идти дальше.</p>
+<h2 id="0426-фотография-вместо-стрелки"><time>04:26</time> Фотография вместо стрелки</h2>
+<p>Самое наглядное применение двух этажей нашлось в задаче с фотографией курьера. Нужно узнать комнату по снимку, встать туда, где стоял фотограф, и повторить кадр. Чуть левее колонны или чуть правее?</p>
+<p>Для этой загадки агент снял 27 фотографий прямо в игре. Когда в офисе изменились свет и расстановка предметов, пришлось заново снять весь набор. Проверка сравнивает позицию и направление камеры. Если мимо прошёл человек или за окном начался дождь, правильный ответ всё ещё засчитывается.</p>
+<figure><img loading="lazy" src="media/screenshots/evening-rain.webp" alt="Вечер у входа. На мокром тротуаре отражается свет из вестибюля."><figcaption>Вечер у входа. На мокром тротуаре отражается свет из вестибюля.</figcaption></figure>
+<h2 id="0511-что-будет-если-наклонить-кружку"><time>05:11</time> Что будет, если наклонить кружку</h2>
+<p>К этому времени у кружки уже была физика. Теперь её можно было повернуть в руках и пролить кофе. А звук за дверью стал зависеть от того, открыта ли она.</p>
+<p>Здесь же объяснение, как игра поместилась в один файл. Мебель и архитектуру строит код на Three.js. Поверхности используют небольшие наборы текстур. Вместо записей каждого шага браузер синтезирует звук. Для проигрывателя в Vinyl Club агент написал шестнадцать тактов с электрическим пианино, басом и щётками. Мелодия называется <em>After Five</em>.</p>
+<section class="sound" id="sound" aria-label="Звуки из игры">
+  <label>Пластинка «After Five»
+    <audio controls preload="none" aria-label="Пластинка «After Five»" src="media/audio/after-five.ogg"></audio>
+  </label>
+  <label>Дождь у окна
+    <audio controls preload="none" aria-label="Дождь у окна" src="media/audio/rain.ogg"></audio>
+  </label>
+  <label>Шаги и предметы
+    <audio controls preload="none" aria-label="Шаги и предметы" src="media/audio/effects.ogg"></audio>
+  </label></section>
+<h2 id="0525-последняя-пересадка"><time>05:25</time> Последняя пересадка</h2>
+<p>На сложности Courier подсказка отправляет к двум уличным табло. Самый ранний автобус может уехать до выдачи посылки. Следующий может оставить слишком мало времени для пересадки. Надо найти рейс, на котором посылка раньше всего доберётся до адресата.</p>
+<p>Один проверочный маршрут занял 1 113 игровых метров. Агент специально обошёл все четыре табло, чтобы проверить два лишних. Для решения достаточно двух. В конце игрок возвращается туда, откуда начал, и вставляет флешку в ноутбук.</p>
+<h2 id="0600-что-у-меня-на-руках"><time>06:00</time> Что у меня на руках</h2>
+<p>К дедлайну я получил игру в одном HTML объёмом около 5,6 МБ. В журнале исходного проекта осталось 54 коммита. Автоматические проверки прошли все шесть режимов в двух браузерах из локального файла и с сервера. Получилось 24 завершённые партии. Отдельная проверка провела модель игрока ко всем 162 тайникам и обратно.</p>
+<p>Вот вопрос, на который эта автоматика не ответила. Когда человек закончит первую партию, захочет ли он добровольно начать вторую? С этого я бы начал следующий этап.</p>
+<h2 id="сколько-стоила-ночь-в-токенах">Сколько стоила ночь в токенах</h2>
+<p>13 декабря 2026 года по времени Алматы. От первого запроса в 02:26:41 до финального ответа в 06:00:16 прошло <strong>3 часа 33 минуты 35 секунд</strong>, включая паузы между сообщениями. У автономной цели второй версии свой интервал, <strong>3 часа 3 минуты 8 секунд</strong>. Подготовка открытой версии в эти числа не входит.</p>
+<p>В журналах выполнения указана модель <strong><code>gpt-6.3-astra</code></strong>. Все сохранённые контексты разработки указывают <strong><code>ultra</code></strong>. Настройка основного чата менялась, к концу в ней стояло <strong><code>max</code></strong>. Эти два поля я привожу отдельно.</p>
+<table>
+<thead>
+<tr>
+<th>Что учитывалось</th>
+<th style="text-align: right;">Токены</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ввод, включая повторные чтения кеша</td>
+<td style="text-align: right;">482 016 228</td>
+</tr>
+<tr>
+<td>Из него прочитано из кеша</td>
+<td style="text-align: right;">476 412 288</td>
+</tr>
+<tr>
+<td>Ввод без кеша</td>
+<td style="text-align: right;">5 603 940</td>
+</tr>
+<tr>
+<td>Вывод</td>
+<td style="text-align: right;">1 475 028</td>
+</tr>
+<tr>
+<td>Ввод без кеша плюс вывод</td>
+<td style="text-align: right;"><strong>7 078 968</strong></td>
+</tr>
+<tr>
+<td>Полный объём с повторными чтениями</td>
+<td style="text-align: right;">483 491 256</td>
+</tr>
+</tbody>
+</table>
+<p>Я взял последний накопительный счётчик основной ветки и каждой из десяти дочерних веток на момент завершения игры. Около 98,8% входных токенов пришло из кеша. В отдельном отчёте цели v2 указано <strong>6 545 031</strong> токенов. Этот интервал входит в ночь. Складывать два результата нельзя. Эти числа описывают объём обработки, по ним я не определяю стоимость в деньгах.</p>
+<p>Я выбрал место, настроение, сложность, масштаб и срок. Codex и его помощники писали код, строили сцену, готовили материалы и запускали проверки. Для горной панорамы использовался ImageGen. Подробности есть в <a href="../ASSETS.md">описании ассетов</a> и <a href="location.md">заметках о локации</a>.</p>
+<p><a href="../README.md">Собрать игру</a> · <a href="guides/start.md">Как начать играть</a> · <a href="guides/courier-spoilers.md">Разбор Courier со спойлерами</a></p>
+    </article>
+    <section id="maps" class="extras" aria-labelledby="plans">
+      <h2 id="plans">Пройти по следам курьера</h2>
+      <div class="maps">
+        <a href="maps/floor-01.webp"><img loading="lazy" src="maps/floor-01.webp" alt="План первого этажа"><span>01. Кафе и фургоны</span></a>
+        <a href="maps/floor-02.webp"><img loading="lazy" src="maps/floor-02.webp" alt="План второго этажа"><span>02. Переговорная и типография</span></a>
+      </div>
+      <details id="master">
+        <summary>Пройти дело Master вместе с агентом <span>4:36 · спойлеры</span></summary>
+        <p>Ранняя сборка v2, дело M1M8-A9MP-00YK. В режиме Courier после фотографии добавляется задача с пересадкой. Русские субтитры включаются в плеере.</p>
+        <video id="run" controls playsinline preload="none" poster="media/screenshots/demo-room.webp" aria-label="Полное прохождение Master" src="media/video/master.webm">
+          <track kind="subtitles" label="Русский" srclang="ru" src="data:text/vtt;charset=utf-8;base64,V0VCVlRUCgowMDowMC4zMDAgLS0+IDAwOjAzLjE0MArQoNC10LbQuNC8IE1hc3RlciAgLyAgTTFNOC1BOU1QLTAwWUsKCjAwOjAzLjQzMCAtLT4gMDA6MDcuOTgwCtCe0YLQutGA0YvQstCw0LXQvCDQt9Cw0LTQsNC90LjQtSDQvdCwINC90L7Rg9GC0LHRg9C60LUuCtCk0LvQtdGI0LrRgyDRg9Cy0LXQt9C70Lgg0LLQvNC10YHRgtC1INGBINC/0L7RgdGL0LvQutC+0LkuCgowMDowOC4yMjAgLS0+IDAwOjEyLjUyMArQnNGLINCyIERlbW8gUm9vbSDQvdCwINCy0YLQvtGA0L7QvCDRjdGC0LDQttC1LgrQmNC00ZHQvCDQsiBSb2FzdCBDYWbDqSDQvdCwINC/0LXRgNCy0L7QvC4KCjAwOjE0LjAwMCAtLT4gMDA6MTkuNDIwCtCg0LXQv9C10YLQuNGG0LjRjyDQt9Cw0LrQvtC90YfQuNC70LDRgdGMINCyIDA4OjE5LgrQmtGD0YDRjNC10YAg0LfQsNCx0YDQsNC7INC/0L7RgdGL0LvQutGDINCyIDA4OjQ0LgoKMDA6MjAuOTAwIC0tPiAwMDoyNi40NjAK0J3Rg9C20LXQvSDQv9C10YDQstGL0Lkg0L7Qv9C70LDRh9C10L3QvdGL0Lkg0LfQsNC60LDQtwrQsiDRjdGC0L7QvCDQv9GA0L7QvNC10LbRg9GC0LrQtSDQstGA0LXQvNC10L3QuC4KCjAwOjI5LjE0MCAtLT4gMDA6MzQuMjAwCtCY0YnQtdC8INC70LDRgtGC0LUg0L3QsCDQvtCy0YHRj9C90L7QvCDQvNC+0LvQvtC60LUK0Lgg0L7QtNC90YMg0L/QvtGA0YbQuNGOINC60L7RhNC1INCx0LXQtyDQutC+0YTQtdC40L3QsC4KCjAwOjM3LjY3MCAtLT4gMDA6NDEuNzAwCtCjINC60LDRgdGB0Ysg0LHQtdGA0ZHQvCDRgdC/0LjRgdC+0Log0YfQtdC60L7Qsi4K0KHQvNC+0YLRgNC40Lwg0L3QsCDRgdC+0YHRgtCw0LIg0LfQsNC60LDQt9CwINC4INGB0YLQsNGC0YPRgS4KCjAwOjQyLjAwMCAtLT4gMDA6NDYuNzAwCtCf0LXRgNCy0L7QtSDRgdC+0LLQv9Cw0LTQtdC90LjQtSDRgdC+INGB0YLQsNGC0YPRgdC+0LwgUEFJRArQsiAwODoyMy4g0K3RgtC+INC/0LDRgNGC0LjRjyBWLCDRiNGC0LDQvNC/IENVUCA5Ny4KCjAwOjQ5LjQ1MCAtLT4gMDA6NTUuMTgwCtCi0LXQv9C10YDRjCDQuNGJ0LXQvCDQv9C10YDQstGD0Y4g0LfQsNCy0LXRgNGI0ZHQvdC90YPRjiDQv9C10YfQsNGC0YwK0LfQsNC60LDQt9CwIFYg0L/QvtGB0LvQtSAwODoyMywg0L3QviDQtNC+IDA4OjQ0LgoKMDA6NTguMjAwIC0tPiAwMTowMi42MDAK0JbRg9GA0L3QsNC7INC/0LXRh9Cw0YLQuCDQu9C10LbQuNGCINCyIFByaW50IFdvcmtzCtC90LAg0LLRgtC+0YDQvtC8INGN0YLQsNC20LUuCgowMTowNS42OTAgLS0+IDAxOjA5LjExMArQntGC0LrRgNGL0LLQsNC10Lwg0YHQv9C40YHQvtC6INC30LDQtNCw0L3QuNC5LgrQodGC0YDQvtC60LggVk9JRCDQv9GA0L7Qv9GD0YHQutCw0LXQvC4KCjAxOjA5LjI3MCAtLT4gMDE6MTMuOTAwCtCSIDA4OjI2INC/0L7Rj9Cy0LjQu9Cw0YHRjCDQstC10YDRgdC40Y8gVi0wMy4K0JfQsNC/0L7QvNC40L3QsNC10Lwg0YjRgtCw0LzQvyBQQUdFIDc0LgoKMDE6MTcuMDAwIC0tPiAwMToyMS44NzAK0JLQsNC20L3QsCDQstGB0Y8g0L3QsNC00L/QuNGB0YwgVi0wMy4K0KMg0L7QtNC90L7QuSDQv9Cw0YDRgtC40Lgg0LXRgdGC0Ywg0L3QtdGB0LrQvtC70YzQutC+INCy0LXRgNGB0LjQuS4KCjAxOjI2LjAwMCAtLT4gMDE6MzEuNDcwCtCh0L/Rg9GB0LrQsNC10LzRgdGPINC6INGE0YPRgNCz0L7QvdCw0Lwg0LIgVmFuIFlhcmQuCtCjINC60YPRgNGM0LXRgNCwINC+0YHRgtCw0LvQsNGB0Ywg0LLQtdC00L7QvNC+0YHRgtGMLgoKMDE6MzYuNDUwIC0tPiAwMTo0MS40NzAK0J3Rg9C20L3Ri9C5INGB0L/QuNGB0L7QuiDQu9C10LbQuNGCINCyINC+0LrQvdC1CtC+0YDQsNC90LbQtdCy0L7Qs9C+INGE0YPRgNCz0L7QvdCwINGBINC/0L7RgdGL0LvQutCw0LzQuC4KCjAxOjQ0LjEwMCAtLT4gMDE6NDkuMzIwCtCjIFYtMDMg0YHRgtC+0LjRgiDRiNGC0LDQvNC/IFZBTiA3NS4K0JTQsNC70YzRiNC1INC40YnQtdC8INGA0L7QvNCxINC90LAg0LLRgtC+0YDQvtC8INGN0YLQsNC20LUuCgowMTo1MC40MjAgLS0+IDAxOjU1LjQwMArQoNCw0LfQvdC+0YbQstC10YLQvdGL0LUg0LTQvtC80LjQutC4INC40Lcg0L7Qv9C40YHQsNC90LjRjwrRgdGC0L7Rj9GCINCyINC+0LHRidC10Lwg0LfQsNC70LUgQ29tbW9ucy4KCjAyOjAwLjEwMCAtLT4gMDI6MDQuOTYwCtCSINC60LDQttC00L7QvCDQt9Cw0LvQtSDRgSDRgtCw0LnQvdC40LrQsNC80Lgg0YjQtdGB0YLRjCDQvNC10YLQvtC6LgrQpNC40LPRg9GA0LAg0L/QvtCy0YLQvtGA0Y/QtdGC0YHRjyDQsiDQtNGA0YPQs9C40YUg0LfQsNC70LDRhS4KCjAyOjEwLjAwMCAtLT4gMDI6MTQuOTIwCtCSIE1hc3RlciDQvdCw0LTQv9C40YHQuCDRgdC60YDRi9GC0YsuCtCn0YLQvtCx0Ysg0LjRhSDQv9GA0L7Rh9C10YHRgtGMLCDQvdGD0LbQtdC9INGE0L7QvdCw0YDRjC4KCjAyOjE5LjYwMCAtLT4gMDI6MjQuMTAwCtCS0LrQu9GO0YfQsNC10Lwg0YTQvtC90LDRgNGMINC60LvQsNCy0LjRiNC10LkgTC4K0JTQtdGA0LbQuNC8INGC0L7Rh9C60YMg0L3QsCDQv9Cw0L/QutC1LiDQktC+0YIg0Lgg0YDQvtC80LEuCgowMjoyNC4zODAgLS0+IDAyOjI4Ljk2MArQktC90YPRgtGA0Lgg0L/QtdGA0YTQvtC60LDRgNGC0LAuINCX0LDQsdC40YDQsNC10Lwg0LXRkQrQuCDRgdC80L7RgtGA0LjQvCDQsdGD0LrQstGDINGB0LLQtdGC0L7QstC+0LPQviDRgdGC0L7Qu9CwLgoKMDI6MzEuOTUwIC0tPiAwMjozNi42MzAK0J3QsNC8INC90YPQttC10L0g0YHRgtC+0LsgRCDRgNGP0LTQvtC8INGBINC60YPRhdC90LXQuS4K0J7QvSDQvdCwINGN0YLQvtC8INC20LUg0Y3RgtCw0LbQtS4KCjAyOjM5LjkxMCAtLT4gMDI6NDQuMTcwCtCd0YPQttC90L4g0YHQvtCy0LzQtdGB0YLQuNGC0Ywg0YLRgNC4INC+0LrQvdCwINGB0L4g0YjRgtCw0LzQv9Cw0LzQuArQuNC3INGH0LXQutCwLCDQttGD0YDQvdCw0LvQsCDQuCDQstC10LTQvtC80L7RgdGC0LguCgowMjo0NC4yOTAgLS0+IDAyOjQ4LjUwMArQn9C+0LLQvtGA0LDRh9C40LLQsNC10Lwg0LrQsNGA0YLRgyDQutC70LDQstC40YjQtdC5IFIuCtCh0L7QstC80LXRidCw0LXQvCA5NywgNzQg0LggNzUuCgowMjo0OC45NjAgLS0+IDAyOjU0LjA1MArQkiDRh9C10YLQstGR0YDRgtC+0Lwg0L7QutC90LUg0LLQuNC00L3QviA1NS4K0KjRgtCw0LzQvyBCQVkgNTUg0LfQsNC80LXQvdGP0LXRgiBWQU4gNzUuCgowMjo1Ni4wMDAgLS0+IDAzOjAwLjUwMArQndCwINGE0L7RgtC+INGB0L3QvtCy0LAg0L7RgNCw0L3QttC10LLRi9C5INGE0YPRgNCz0L7QvS4K0KHQv9GD0YHQutCw0LXQvNGB0Y8g0L7QsdGA0LDRgtC90L4g0LIgVmFuIFlhcmQuCgowMzowMy40NTAgLS0+IDAzOjA4LjE0MArQp9GC0L7QsdGLINC/0L7QtNGC0LLQtdGA0LTQuNGC0Ywg0LTQvtGB0YLQsNCy0LrRgywK0L3Rg9C20L3QviDQv9C+0LLRgtC+0YDQuNGC0Ywg0YHQvdC40LzQvtC6INC60YPRgNGM0LXRgNCwLgoKMDM6MTIuMTAwIC0tPiAwMzoxNi42NTAK0JrQu9Cw0LLQuNGI0LAgUCDQvtGC0LrRgNGL0LLQsNC10YIg0LrQsNC80LXRgNGDLgrQo9C00LXRgNC20LjQstCw0LXQvCBGINC00LvRjyDRgdGA0LDQstC90LXQvdC40Y8g0LrQsNC00YDQvtCyLgoKMDM6MjAuMjQwIC0tPiAwMzoyNC42ODAK0JLRi9Cx0LjRgNCw0LXQvCDQvNC10YHRgtC+INGB0YrRkdC80LrQuC4g0JLQsNC20L3RiwrQv9C+0LvQvtC20LXQvdC40LUg0Lgg0L3QsNC/0YDQsNCy0LvQtdC90LjQtSDQstC30LPQu9GP0LTQsC4KCjAzOjI1LjAwMCAtLT4gMDM6MjkuMTgwCtCa0LDQtNGAINGB0L7QstC/0LDQuy4g0J3QsNC20LjQvNCw0LXQvCBFLArRh9GC0L7QsdGLINGB0LTQtdC70LDRgtGMINGB0L3QuNC80L7Qui4KCjAzOjI5LjQ5MCAtLT4gMDM6MzQuMjkwCtCi0LXQv9C10YDRjCDQstC40LTQvdCwINC/0L7RgdC70LXQtNC90Y/RjyDQvNC10YLQutCwLgrQoyDRhNGD0YDQs9C+0L3QsCDQuNGJ0LXQvCDRgdC10YDQtNC10YfQutC+LgoKMDM6MzUuMDUwIC0tPiAwMzozOC45NjAK0J/RgNC+0LLQtdGA0Y/QtdC8INGH0LXRhdC+0Lsg0L/QvtC0INCj0KQt0YHQstC10YLQvtC8CtC4INC+0YLQutGA0YvQstCw0LXQvCDQtdCz0L4uCgowMzozOS4yNTAgLS0+IDAzOjQ0Ljc1MArQndCwINC60YDRi9GI0LrQtSDRg9C60LDQt9Cw0L0g0L/QvtGA0Y/QtNC+0LogQ1VQLCBQQUdFLCBCQVkuCtCS0LLQvtC00LjQvCA5NywgNzQsIDU1LgoKMDM6NDUuMDUwIC0tPiAwMzo0OS4zMjAK0JfQsNC80L7QuiDQvtGC0LrRgNGL0YIuINCd0LDQttC40LzQsNC10LwgRSDQtdGJ0ZEg0YDQsNC3LArRh9GC0L7QsdGLINCy0LfRj9GC0Ywg0YHQsNC80YMg0YTQu9C10YjQutGDLgoKMDM6NTAuMDAwIC0tPiAwMzo1NC4yMDAK0J3QsCDQutCw0YDRgtC1INCy0LrQu9GO0YfQsNC10LwgVHJhaWwuINCX0LTQtdGB0Ywg0LLQuNC00L3RiwrQvNCw0YDRiNGA0YPRgiDQuCDQv9GA0L7QstC10YDQtdC90L3Ri9C1INGC0LDQudC90LjQutC4LgoKMDM6NTguMTAwIC0tPiAwNDowMi42NzAK0JLQvtC30LLRgNCw0YnQsNC10LzRgdGPINCyIERlbW8gUm9vbS4K0KHRgtGA0LXQu9C60LAg0L/QvtC60LDQt9GL0LLQsNC10YIsINCz0LTQtSDQvdC+0YPRgtCx0YPQui4KCjA0OjA2LjAyMCAtLT4gMDQ6MTEuMjkwCtCf0L7QutCwINC+0YLQutGA0YvRgiDQsdC70L7QutC90L7RgiDQuNC70Lgg0LrQsNGA0YLQsCwK0LjQs9GA0L7QstC+0Lkg0YHQtdC60YPQvdC00L7QvNC10YAg0YHRgtC+0LjRgiDQvdCwINC/0LDRg9C30LUuCgowNDoxNS44MDAgLS0+IDA0OjIxLjI1MArQkiDRgNC10LbQuNC80LUgQ291cmllciDQv9C+0YHQu9C1INGB0L3QuNC80LrQsCDQvdGD0LbQvdC+CtC10YnRkSDQv9C+0LTQvtCx0YDQsNGC0Ywg0LTQstCwINGA0LXQudGB0LAg0YEg0L/QtdGA0LXRgdCw0LTQutC+0LkuCgowNDoyNi4wMjAgLS0+IDA0OjMwLjI4MArQoyDQvdC+0YPRgtCx0YPQutCwINC90LDQttC40LzQsNC10LwgRS4K0J/RgNC10LfQtdC90YLQsNGG0LjRjyDQt9Cw0L/Rg9GB0LrQsNC10YLRgdGPLgoKMDQ6MzEuMzYwIC0tPiAwNDozNS42NTAK0KTQu9C10YjQutCwINC90LDQudC00LXQvdCwLiDQn9GA0L7QudC00LXQvdC+IDY0NiDQvNC10YLRgNC+0LIuCtCY0LPRgNC+0LLQvtC1INCy0YDQtdC80Y8gMDM6NDMsMTUuCg==" default>
+        </video>
+        <div class="chapters" hidden>
+          <button data-time="3.3">Задание</button><button data-time="38">Чек</button><button data-time="65">Печать</button>
+          <button data-time="102">Фургон</button><button data-time="140">Метка</button><button data-time="162">Перфокарта</button>
+          <button data-time="169">Снимок</button><button data-time="215">Замок</button><button data-time="229.3">Возвращение</button>
+          <button data-time="268">Презентация</button>
+        </div>
+        <a href="media/video/master.ru.vtt">Субтитры WebVTT</a>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Find the USB · 2026</span><a href="story.md">Версия в Markdown</a><a href="#top">Наверх ↑</a></div></footer>
+  <script>
+    const trailer = document.querySelector('#trailer')
+    const watch = document.querySelector('#watch')
+    const run = document.querySelector('#run')
+    const spoilers = document.querySelector('#master')
+    watch.hidden = false
+    trailer.controls = false
+    function play(player) {
+      player.controls = true
+      if (player === trailer) watch.hidden = true
+      player.play().catch(() => { player.controls = true })
+    }
+    watch.onclick = () => play(trailer)
+    trailer.onended = () => { trailer.controls = false; watch.hidden = false }
+    const chapters = document.querySelector('.chapters')
+    chapters.hidden = false
+    for (const button of chapters.children) {
+      button.onclick = () => { run.currentTime = Number(button.dataset.time); play(run) }
+    }
+    spoilers.ontoggle = () => { if (!spoilers.open) run.pause() }
+    const players = document.querySelectorAll('video,audio')
+    for (const current of players) {
+      current.addEventListener('play', () => {
+        for (const other of players) if (other !== current) other.pause()
+      })
+    }
+  </script>
+</body>
+</html>

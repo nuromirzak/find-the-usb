@@ -1,0 +1,163 @@
+#case-options {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+}
+#cases {
+  gap: 0.6em;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: #fcfdff;
+  margin-top: clamp(10px, 2vh, 24px);
+  font-size: clamp(14px, 1.1vw, 19px);
+  text-shadow: 0 1px 8px #05090c;
+}
+#cases:hover {
+  color: var(--yellow);
+}
+#cases svg {
+  width: 1.25em;
+  height: 1.25em;
+  color: var(--yellow);
+}
+#case-desk {
+  width: min(95vw, 593px);
+  height: auto;
+  max-height: 90vh;
+}
+#case-desk .scroll-area {
+  padding-inline: 6px;
+  flex: 0 1 auto;
+}
+#active-ticket,
+#daily-ticket,
+.ticket-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+#active-ticket {
+  background: #f5f2e4;
+  color: var(--ink);
+  padding: 1em 1em 1em 1.2em;
+  margin-bottom: 1.55em;
+  position: relative;
+  border-radius: 6px;
+}
+#active-ticket::before,
+#active-ticket::after {
+  content: '';
+  border-radius: 100%;
+  width: 1em;
+  height: 1em;
+  position: absolute;
+  top: calc(50% - 0.5em);
+  background: #14202a;
+}
+#active-ticket::before {
+  left: -0.52em;
+}
+#active-ticket::after {
+  right: -0.52em;
+}
+#active-ticket div {
+  border-right: 1px dashed #21324259;
+  flex: 1;
+  min-width: 0;
+}
+#active-ticket b,
+#daily-ticket small {
+  font-weight: 750;
+  font-size: 0.81em;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+#active-ticket button {
+  background: var(--ink);
+  color: white;
+}
+#active-ticket button:hover {
+  background: #374e5c;
+}
+#case-desk input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 clamp(17px, 2.2vw, 24px)/1.25 monospace;
+  letter-spacing: 0.02em;
+}
+#own-code {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin-top: 0.2em;
+  cursor: text;
+  user-select: text;
+}
+#daily-ticket strong {
+  font-size: 1.45em;
+  display: block;
+  letter-spacing: -0.02em;
+}
+#daily-ticket small {
+  color: #ffda57;
+  display: block;
+  margin-top: 0.17em;
+}
+#ticket-form {
+  margin-top: 1.6em;
+  border-top: 1px solid #ffffff30;
+  padding-top: 1.5em;
+}
+#ticket-form label {
+  display: block;
+  font-size: 1.08em;
+  font-weight: 700;
+}
+.ticket-line {
+  margin-top: 0.67em;
+}
+#ticket-code {
+  background: #0b151f;
+  border: 1px solid #ffffff4e;
+  border-radius: 6px;
+  font-size: 1.2em;
+  padding: 0.56em 0.75em;
+  text-transform: uppercase;
+  user-select: text;
+}
+#case-desk button:not(.close) {
+  min-width: 130px;
+}
+#ticket-message {
+  color: #ffda57;
+  font-size: 0.95em;
+  min-height: 1.5em;
+  margin-top: 1.3em;
+  font-weight: 650;
+}
+@media (max-width: 520px) {
+  #active-ticket,
+  #daily-ticket,
+  .ticket-line {
+    flex-wrap: wrap;
+  }
+  #active-ticket div {
+    min-width: 15em;
+    border: none;
+  }
+  #active-ticket button,
+  #daily-ticket button,
+  .ticket-line button {
+    width: 100%;
+  }
+}
+@media (max-height: 480px) {
+  #cases {
+    margin-top: 5px;
+  }
+}

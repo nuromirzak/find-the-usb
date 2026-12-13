@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+playwright-report/
+test-results/
+
+exports/
+/Floor-Guide.pdf
+.env
+.env.*
+*.log
+
+# Local captures, working documents and production masters
+*.mp4
+*.mov
+*.wav
+*.pdf
+*.zip
+*.jsonl
